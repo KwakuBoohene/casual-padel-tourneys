@@ -12,6 +12,8 @@ export type KohHubActiveMatch = {
   unitAId: string;
   unitBId: string;
   completed: boolean;
+  /** Challenge stamped on this match (null when none / feature off at creation). */
+  challengeText?: string | null;
   sets: Array<
     MatchSet & {
       winMethodsA?: Array<"REGULAR" | "GOLDEN" | "STAR">;
@@ -61,4 +63,8 @@ export type KohTournamentHub = {
   lastCourtChange?: KohCourtChange | null;
   /** Pending weakest-candidate pick (multi-court). */
   pendingPromote?: KohPendingPromote | null;
+  /** Organizer toggle for the live challenge. */
+  challengesEnabled: boolean;
+  /** Live challenge applied to new matches; public reads null it when disabled. */
+  currentChallenge: string | null;
 };

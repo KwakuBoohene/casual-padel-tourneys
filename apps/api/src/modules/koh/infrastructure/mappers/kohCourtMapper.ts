@@ -23,6 +23,7 @@ export function mapCourt(row: {
     unitAId: string;
     unitBId: string;
     completed: boolean;
+    challengeText?: string | null;
     sets: Array<{
       setNumber: number;
       gamesA: number;
@@ -58,6 +59,7 @@ export function mapCourt(row: {
           unitAId: draft.unitAId,
           unitBId: draft.unitBId,
           completed: draft.completed,
+          challengeText: draft.challengeText ?? null,
           sets: draft.sets.map((set) => ({
             setNumber: set.setNumber,
             gamesA: set.gamesA,

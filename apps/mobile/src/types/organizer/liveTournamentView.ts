@@ -67,6 +67,7 @@ export interface LiveTournamentSheetState {
   renameDrafts: Record<string, string>;
   renameSaving: boolean;
   careerSaving: boolean;
+  challengeSaving: boolean;
   adjustingCourts?: boolean;
   finishingTournament?: boolean;
   addingPendingPlayer?: boolean;
@@ -104,6 +105,9 @@ export interface LiveTournamentActions {
   onCloseAdjustCourtsConfirm: () => void;
   onConfirmAdjustCourts: () => void;
   onSetContributeToCareerLeaderboard: (value: boolean) => void;
+  onSetChallengesEnabled: (enabled: boolean) => void;
+  /** Resolves true when saved, so the editor sheet can close. Null text removes the challenge. */
+  onSaveRoundChallenge: (roundNumber: number, text: string | null) => Promise<boolean>;
   onSaveGameEdits: () => void;
   onOpenScoreEntry: (matchId: string) => void;
   onCloseScoreEntry: () => void;

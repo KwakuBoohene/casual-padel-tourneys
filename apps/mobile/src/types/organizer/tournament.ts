@@ -2,6 +2,7 @@ import type {
   MatchSet,
   PendingPlayer,
   RegularScoringConfig,
+  RoundChallenge,
   SchedulingMode,
   ScoringMode,
   TournamentMode,
@@ -32,6 +33,9 @@ export interface LiveTournamentState {
   pendingPlayers: PendingPlayer[];
   /** Present when organizer ended the event (KOH / Mexicano). */
   endedAt?: string | null;
+  /** Organizer toggle for round challenges. */
+  challengesEnabled?: boolean;
+  roundChallenges?: RoundChallenge[];
   leaderboard: {
     playerId: string;
     name: string;

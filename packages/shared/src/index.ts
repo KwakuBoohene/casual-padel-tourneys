@@ -6,6 +6,7 @@ export * from "./schemas/organizerPlayers.js";
 export * from "./schemas/auth.js";
 export * from "./utils/ids.js";
 export * from "./utils/countNoun.js";
+export * from "./utils/roundChallenges.js";
 export * from "./utils/standings.js";
 export * from "./utils/standingsPaging.js";
 export * from "./utils/standingsSort.js";

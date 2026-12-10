@@ -1,5 +1,7 @@
 import { ReactNode, useState } from "react";
 
+import { ChallengeCallout } from "./ChallengeCallout";
+
 interface RoundSectionProps {
   title: string;
   matchCount: number;
@@ -7,6 +9,8 @@ interface RoundSectionProps {
   isLive?: boolean;
   isCollapsible?: boolean;
   defaultExpanded?: boolean;
+  /** Round challenge; shown even when collapsed so players can prepare. */
+  challenge?: string | null;
   children: ReactNode;
 }
 
@@ -17,6 +21,7 @@ export function RoundSection({
   isLive = false,
   isCollapsible = false,
   defaultExpanded = true,
+  challenge,
   children
 }: RoundSectionProps) {
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
@@ -63,6 +68,8 @@ export function RoundSection({
           </svg>
         ) : null}
       </button>
+
+      {challenge ? <ChallengeCallout label="Challenge" text={challenge} /> : null}
 
       {isExpanded ? <div className="space-y-3 animate-slide-down">{children}</div> : null}
     </div>

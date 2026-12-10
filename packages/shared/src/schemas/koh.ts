@@ -225,3 +225,16 @@ export const endKohTournamentSchema = z.object({
 });
 
 export type EndKohTournamentInput = z.infer<typeof endKohTournamentSchema>;
+
+export const setKohChallengeSchema = z.object({
+  text: z
+    .string()
+    .trim()
+    .max(140)
+    .nullable()
+    .transform((value) => (value && value.length > 0 ? value : null))
+});
+
+export const setKohChallengesEnabledSchema = z.object({ enabled: z.boolean() });
+
+export type SetKohChallengeInput = z.infer<typeof setKohChallengeSchema>;

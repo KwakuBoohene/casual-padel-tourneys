@@ -29,6 +29,8 @@ export function createTournamentState(config: TournamentConfig, organizerId: str
     updatedAt: createdAt,
     pendingPlayers: [],
     integrationWaveCount: 0,
+    challengesEnabled: false,
+    roundChallenges: [],
     endedAt: null,
     fixedPairs: "fixedPairs" in generated ? (generated.fixedPairs as TournamentState["fixedPairs"]) : undefined
   };

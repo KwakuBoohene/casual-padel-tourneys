@@ -54,3 +54,13 @@ test("fitText shrinks before it truncates", () => {
   assert.ok(cut.text.endsWith("…"));
   assert.ok(measure(cut.text, cut.size) <= 60);
 });
+
+test("a challenge strip adds height to its round only", () => {
+  const base = roundHeight({ courtCount: 2, restTextHeight: 0 });
+  const withChallenge = roundHeight({ courtCount: 2, restTextHeight: 0, hasChallenge: true });
+  assert.ok(withChallenge > base);
+  const pages = layoutSchedule(Array.from({ length: 10 }, () => ({ ...twoCourts, hasChallenge: true })));
+  for (const page of pages) {
+    for (const round of page.rounds) assert.ok(round.y + round.height <= PAGE.height - PAGE.margin);
+  }
+});

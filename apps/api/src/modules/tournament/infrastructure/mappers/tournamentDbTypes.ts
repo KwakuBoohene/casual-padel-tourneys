@@ -4,6 +4,7 @@ import type {
   PendingPlayer as DbPendingPlayer,
   Player as DbPlayer,
   Round as DbRound,
+  RoundChallenge as DbRoundChallenge,
   Tournament as DbTournament
 } from "@prisma/client";
 
@@ -13,6 +14,7 @@ export type DbTournamentGraph = DbTournament & {
   players: DbPlayer[];
   rounds: Array<DbRound & { matches: DbMatchWithSets[] }>;
   pendingPlayers: DbPendingPlayer[];
+  roundChallenges: DbRoundChallenge[];
 };
 
 export const tournamentInclude = {
@@ -26,5 +28,6 @@ export const tournamentInclude = {
       }
     }
   },
-  pendingPlayers: true
+  pendingPlayers: true,
+  roundChallenges: { orderBy: { roundNumber: "asc" } }
 } as const;

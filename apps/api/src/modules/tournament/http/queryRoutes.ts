@@ -1,7 +1,7 @@
 import { sharedOrganizerAccessEnabled } from "../../organizerAccess/domain/policy.js";
 import { organizerId } from "../../organizerAccess/infrastructure/access.js";
 import type { FastifyInstance } from "fastify";
-import { isKingOfTheCourtMode } from "@padel/shared";
+import { isKingOfTheCourtMode, visibleRoundChallenges } from "@padel/shared";
 import { logger } from "../../../lib/logger.js";
 import { prisma } from "../../../lib/prisma.js";
 import { requireOrganizerAccess } from "../../../lib/auth.js";
@@ -90,7 +90,8 @@ export function registerTournamentQueryRoutes(server: FastifyInstance, deps: Tou
         reply.status(404);
         return { message: "Public tournament not found." };
       }
-      const { organizerId: _organizerId, ...publicData } = hub;
+      const { organizerId: _organizerId, ...rest } = hub;
+      const publicData = rest.challengesEnabled ? rest : { ...rest, currentChallenge: null };
       return { data: publicData };
     }
 
@@ -99,7 +100,8 @@ export function registerTournamentQueryRoutes(server: FastifyInstance, deps: Tou
       reply.status(404);
       return { message: "Public tournament not found." };
     }
-    const { organizerId: _organizerId, ...publicData } = state;
+    const { organizerId: _organizerId, ...rest } = state;
+    const publicData = { ...rest, roundChallenges: visibleRoundChallenges(state) };
     request.log.info({ token: params.token }, "GET /public/:token");
     return { data: publicData };
   });

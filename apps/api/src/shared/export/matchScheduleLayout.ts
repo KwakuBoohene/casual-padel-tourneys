@@ -18,11 +18,15 @@ export const CARD_COLUMN_GAP = 13;
 export const CARDS_PER_ROW = 2;
 export const CARD_WIDTH = (CONTENT_WIDTH - CARD_COLUMN_GAP * (CARDS_PER_ROW - 1)) / CARDS_PER_ROW;
 export const REST_PADDING_Y = 6;
+/** Challenge strip under the round heading (only when the round has one). */
+export const CHALLENGE_STRIP_HEIGHT = 22;
 
 export interface RoundMeasure {
   courtCount: number;
   /** Height of the wrapped sitting-out names; 0 when nobody rests (strip omitted). */
   restTextHeight: number;
+  /** True when the round prints a challenge strip. */
+  hasChallenge?: boolean;
 }
 
 export interface PlacedRound {
@@ -47,7 +51,8 @@ export function roundHeight(round: RoundMeasure): number {
   const rows = cardRows(round.courtCount);
   const cards = rows * CARD_HEIGHT + (rows - 1) * CARD_ROW_GAP;
   const rest = restStripHeight(round.restTextHeight);
-  return ROUND_HEADING_HEIGHT + ROUND_INNER_GAP + cards + (rest ? ROUND_INNER_GAP + rest : 0);
+  const challenge = round.hasChallenge ? CHALLENGE_STRIP_HEIGHT + ROUND_INNER_GAP : 0;
+  return ROUND_HEADING_HEIGHT + ROUND_INNER_GAP + challenge + cards + (rest ? ROUND_INNER_GAP + rest : 0);
 }
 
 function contentTop(pageIndex: number): number {

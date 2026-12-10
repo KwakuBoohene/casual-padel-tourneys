@@ -2,7 +2,9 @@ import { View } from "react-native";
 
 import { BottomSheet, OptionRow } from "../../sheets";
 import { spacing } from "../../../theme";
+import type { KohChallengeControls } from "../../../hooks/koh/useKohChallenge";
 import { CareerOptInRow } from "../../organizer/create/CareerOptInRow";
+import { ChallengeToggleRow } from "../../organizer/challenges/ChallengeToggleRow";
 
 interface KohLiveOptionsSheetProps {
   visible: boolean;
@@ -15,6 +17,7 @@ interface KohLiveOptionsSheetProps {
   contributeToCareerLeaderboard: boolean;
   careerSaving: boolean;
   onSetContributeToCareerLeaderboard: (value: boolean) => void;
+  challenge: KohChallengeControls;
 }
 
 /**
@@ -34,6 +37,16 @@ export function KohLiveOptionsSheet(props: KohLiveOptionsSheetProps) {
           value={props.contributeToCareerLeaderboard}
           disabled={props.careerSaving}
           onChange={props.onSetContributeToCareerLeaderboard}
+        />
+        <ChallengeToggleRow
+          value={props.challenge.enabled}
+          disabled={props.challenge.saving || props.ended}
+          onChange={props.challenge.toggle}
+          helper={
+            props.challenge.enabled
+              ? "One live challenge for every court. Change it any time."
+              : "Add a live twist, e.g. underhand serves for the next 15 minutes."
+          }
         />
         <OptionRow
           label="Rankings"

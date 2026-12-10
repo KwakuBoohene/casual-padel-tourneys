@@ -5,6 +5,7 @@
  */
 import type { FastifyInstance } from "fastify";
 
+import { registerKohChallengeRoutes } from "./challengeRoutes.js";
 import { createKohDeps } from "./deps.js";
 import { registerKohLifecycleRoutes } from "./lifecycleRoutes.js";
 import { registerKohPlayerRoutes } from "./playerRoutes.js";
@@ -19,4 +20,5 @@ export async function registerKohModule(server: FastifyInstance): Promise<void> 
   registerKohScoreRoutes(server, deps);
   registerKohPlayerRoutes(server, deps);
   registerKohLifecycleRoutes(server, deps);
+  registerKohChallengeRoutes(server, deps);
 }

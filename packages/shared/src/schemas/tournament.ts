@@ -210,6 +210,30 @@ export const renameTournamentSchema = z.object({
   newName: z.string().min(2)
 });
 
+export const CHALLENGE_TEXT_MAX = 140;
+export const CHALLENGE_ROUND_MAX = 100;
+
+/** Trimmed challenge text; null/blank means "remove". */
+export const challengeTextSchema = z
+  .string()
+  .trim()
+  .max(CHALLENGE_TEXT_MAX)
+  .nullable()
+  .transform((value) => (value && value.length > 0 ? value : null));
+
+export const setChallengesEnabledSchema = z.object({
+  tournamentId: z.string().min(1),
+  enabled: z.boolean()
+});
+
+export const setRoundChallengeSchema = z.object({
+  tournamentId: z.string().min(1),
+  roundNumber: z.number().int().min(1).max(CHALLENGE_ROUND_MAX),
+  text: challengeTextSchema
+});
+
+export type SetRoundChallengeInput = z.infer<typeof setRoundChallengeSchema>;
+
 export const setCareerLeaderboardSchema = z.object({
   tournamentId: z.string().min(1),
   contributeToCareerLeaderboard: z.boolean()

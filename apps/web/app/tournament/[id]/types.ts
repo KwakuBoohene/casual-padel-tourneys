@@ -1,4 +1,11 @@
-import type { MatchSet, RegularScoringConfig, ScoringMode, TournamentMode, TournamentVariant } from "@padel/shared";
+import type {
+  MatchSet,
+  RegularScoringConfig,
+  RoundChallenge,
+  ScoringMode,
+  TournamentMode,
+  TournamentVariant
+} from "@padel/shared";
 
 export type TournamentViewModel = {
   id: string;
@@ -6,6 +13,9 @@ export type TournamentViewModel = {
   updatedAt: string;
   /** Present when organizer ended KOH / Mexicano night. */
   endedAt?: string | null;
+  /** Organizer toggle; public reads return an empty list when off. */
+  challengesEnabled?: boolean;
+  roundChallenges?: RoundChallenge[];
   config: {
     name: string;
     mode: TournamentMode | string;

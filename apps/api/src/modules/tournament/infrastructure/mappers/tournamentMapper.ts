@@ -120,6 +120,11 @@ export function mapDbTournamentToState(tournament: DbTournamentGraph): Tournamen
     organizerId: tournament.organizerId ?? undefined,
     pendingPlayers,
     integrationWaveCount: tournament.integrationWaveCount,
-    fixedPairs: fixedPairs.length > 0 ? fixedPairs : undefined
+    fixedPairs: fixedPairs.length > 0 ? fixedPairs : undefined,
+    challengesEnabled: tournament.challengesEnabled,
+    roundChallenges: (tournament.roundChallenges ?? []).map((entry) => ({
+      roundNumber: entry.roundNumber,
+      text: entry.text
+    }))
   };
 }

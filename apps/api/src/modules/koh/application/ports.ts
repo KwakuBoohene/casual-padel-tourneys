@@ -76,6 +76,12 @@ export interface KohRepository {
     unitId: string,
     input: ReplaceKohPartnerInput
   ): Promise<KohTournamentHub>;
+  setChallenge(tournamentId: string, organizerId: string, text: string | null): Promise<KohTournamentHub>;
+  setChallengesEnabled(
+    tournamentId: string,
+    organizerId: string,
+    enabled: boolean
+  ): Promise<KohTournamentHub>;
   endTournament(
     tournamentId: string,
     organizerId: string,

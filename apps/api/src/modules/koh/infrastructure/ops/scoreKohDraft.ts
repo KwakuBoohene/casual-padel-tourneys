@@ -1,3 +1,4 @@
+import { loadKohChallengeStamp } from "./kohChallengeOps.js";
 import type { SubmitKohScoreInput } from "@padel/shared";
 import { createId } from "@padel/shared";
 
@@ -68,7 +69,8 @@ export async function submitKohDraftScore(args: {
         courtId,
         unitAId: match.unitAId,
         unitBId: match.unitBId,
-        completed: false
+        completed: false,
+        challengeText: await loadKohChallengeStamp(tournamentId)
       }
     });
     await replaceMatchSets(match.matchId, input.sets);

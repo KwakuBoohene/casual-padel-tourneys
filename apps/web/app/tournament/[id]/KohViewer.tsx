@@ -2,9 +2,10 @@ import { ViewerPageView } from "../../../components/analytics/ViewerAnalytics";
 import { watchViewerConnection } from "../../../lib/observability/sentry";
 import { useEffect, useState } from "react";
 
+import { ChallengeCallout } from "./components/ChallengeCallout";
 import { ConnectionStatus } from "./components/ConnectionStatus";
 import { KohCourtCard } from "./KohCourtCard";
-import { isKohPublicHub, type KohPublicHub } from "./kohTypes";
+import { isKohPublicHub, kohVisibleChallenge, type KohPublicHub } from "./kohTypes";
 
 export function KohViewer({
   initial,
@@ -19,6 +20,7 @@ export function KohViewer({
   const [connected, setConnected] = useState(true);
   const [courtIndex, setCourtIndex] = useState(0);
   const court = hub.courts[courtIndex] ?? hub.courts[0];
+  const challenge = kohVisibleChallenge(hub);
 
   useEffect(() => {
     const wsBase = apiBaseUrl.replace(/^http/, "ws");
@@ -71,6 +73,7 @@ export function KohViewer({
           lastUpdate={hub.updatedAt}
           variant={connected ? "inline" : "banner"}
         />
+        {challenge ? <ChallengeCallout variant="banner" label="Challenge now · all courts" text={challenge} /> : null}
       </header>
 
       {/* Mobile: single court pager */}
@@ -93,13 +96,13 @@ export function KohViewer({
             ))}
           </div>
         ) : null}
-        {court ? <KohCourtCard court={court} /> : null}
+        {court ? <KohCourtCard court={court} challenge={challenge} /> : null}
       </div>
 
       {/* Desktop: court columns */}
       <div className="hidden md:grid max-w-6xl mx-auto grid-cols-2 lg:grid-cols-3 gap-4">
         {hub.courts.map((entry) => (
-          <KohCourtCard key={entry.id} court={entry} />
+          <KohCourtCard key={entry.id} court={entry} challenge={challenge} />
         ))}
       </div>
 

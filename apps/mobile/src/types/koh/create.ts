@@ -80,6 +80,8 @@ export interface KohTournamentHub {
         unitAId: string;
         unitBId: string;
         completed: boolean;
+        /** Challenge stamped on this match. */
+        challengeText?: string | null;
         sets: (MatchSet & {
             winMethodsA?: ("REGULAR" | "GOLDEN" | "STAR")[];
             winMethodsB?: ("REGULAR" | "GOLDEN" | "STAR")[];
@@ -91,6 +93,10 @@ export interface KohTournamentHub {
   balanceHint: string | null;
   endedAt?: string | null;
   pendingPromote?: KohPendingPromote | null;
+  /** Organizer toggle for the live challenge. */
+  challengesEnabled?: boolean;
+  /** Live challenge applied to new and in-progress matches. */
+  currentChallenge?: string | null;
   lastMatchEvent?: {
     type: "KING_WIN" | "KING_LOSS";
     courtId: string;

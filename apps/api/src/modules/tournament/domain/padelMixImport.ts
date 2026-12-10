@@ -162,6 +162,8 @@ export function buildPadelMixTournamentState(raw: unknown, organizerId: string):
     updatedAt: createdAt,
     pendingPlayers: [],
     integrationWaveCount: 0,
+    challengesEnabled: false,
+    roundChallenges: [],
     endedAt: null
   };
 }

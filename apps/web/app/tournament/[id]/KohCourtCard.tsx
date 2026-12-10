@@ -1,6 +1,6 @@
 import { formatKohLastResult, formatKohPair, type KohPublicCourt } from "./kohTypes";
 
-export function KohCourtCard({ court }: { court: KohPublicCourt }) {
+export function KohCourtCard({ court, challenge }: { court: KohPublicCourt; challenge?: string | null }) {
   const last = formatKohLastResult(court.lastResult);
   return (
     <article className="rounded-2xl border border-padel-border bg-padel-surface overflow-hidden">
@@ -10,6 +10,9 @@ export function KohCourtCard({ court }: { court: KohPublicCourt }) {
           <p className="text-xs font-semibold text-padel-on-primary/80 mt-1">
             Temp swap · {court.tempSwap.slot}
           </p>
+        ) : null}
+        {challenge && court.king && court.challenger ? (
+          <p className="text-xs font-semibold text-padel-on-primary mt-1 break-words">🎯 {challenge}</p>
         ) : null}
       </header>
       <div className="p-4 space-y-3">

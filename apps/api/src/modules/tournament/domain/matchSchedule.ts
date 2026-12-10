@@ -1,4 +1,5 @@
 import {
+  challengeForRound,
   formatMatchScore,
   isMatchVoided,
   type Match,
@@ -81,8 +82,14 @@ function buildRound(
       teamB: [name(match.teamB[0]), name(match.teamB[1])],
       result: resultFor(match, state.config)
     })),
-    sittingOut: state.players.filter((player) => !onCourt.has(player.id)).map((player) => player.name)
+    sittingOut: state.players.filter((player) => !onCourt.has(player.id)).map((player) => player.name),
+    ...challengeField(state, round.roundNumber)
   };
+}
+
+function challengeField(state: TournamentState, roundNumber: number): { challenge?: string } {
+  const challenge = challengeForRound(state, roundNumber);
+  return challenge ? { challenge } : {};
 }
 
 /**

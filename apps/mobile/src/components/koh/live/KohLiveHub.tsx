@@ -1,9 +1,11 @@
 import { useState } from "react";
 
 import { PageShell } from "../../../layout";
+import { useKohChallenge } from "../../../hooks/koh/useKohChallenge";
 import { useKohLive } from "../../../hooks/koh/useKohLive";
 import type { KohTournamentHub } from "../../../types/koh/create";
 import { collectHubUnits } from "../../../utilities/koh/courtChangeCopy";
+import { ChallengeEditSheet } from "../../organizer/challenges/ChallengeEditSheet";
 import { KohEditPlayersFlow } from "../edit/KohEditPlayersFlow";
 import { KohRankingsFlow } from "../rankings/KohRankingsFlow";
 
@@ -29,6 +31,7 @@ export function KohLiveHub(props: KohLiveHubProps) {
     setErrorText: props.setErrorText,
     markEmailVerifyRequired: props.markEmailVerifyRequired
   });
+  const challenge = useKohChallenge({ hub: props.hub, setHub: props.setHub, setErrorText: props.setErrorText });
   const court = live.court;
   const ended = Boolean(props.hub.endedAt);
   const kingLabel = court?.king
@@ -89,6 +92,15 @@ export function KohLiveHub(props: KohLiveHubProps) {
         contributeToCareerLeaderboard={props.hub.config.contributeToCareerLeaderboard !== false}
         careerSaving={live.careerSaving}
         onSetContributeToCareerLeaderboard={(value) => void live.setContributeToCareerLeaderboard(value)}
+        challenge={challenge}
+      />
+      <ChallengeEditSheet
+        visible={challenge.editOpen && challenge.enabled}
+        title="Current challenge"
+        initialText={challenge.text}
+        saving={challenge.saving}
+        onSave={challenge.save}
+        onClose={challenge.closeEdit}
       />
       <KohLiveOverlaySheets
         court={court}

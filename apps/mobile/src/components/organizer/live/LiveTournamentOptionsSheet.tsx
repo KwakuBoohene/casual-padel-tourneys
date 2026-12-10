@@ -4,6 +4,7 @@ import { BottomSheet, OptionRow } from "../../sheets";
 import { TournamentConfigSummaryPanel } from "../TournamentConfigSummaryPanel";
 import { spacing } from "../../../theme";
 import { CareerOptInRow } from "../create/CareerOptInRow";
+import { ChallengeToggleRow } from "../challenges/ChallengeToggleRow";
 import type { ConfigSummaryRow } from "../../../utilities/organizer/tournamentConfigSummary";
 import { finishOptionDetail } from "../../../utilities/organizer/closeTournamentCopy";
 
@@ -30,6 +31,13 @@ interface LiveTournamentOptionsSheetProps {
   contributeToCareerLeaderboard: boolean;
   careerSaving: boolean;
   onSetContributeToCareerLeaderboard: (value: boolean) => void;
+  challenges: {
+    enabled: boolean;
+    saving: boolean;
+    count: number;
+    onToggle: (value: boolean) => void;
+    onManage: () => void;
+  };
 }
 
 export function LiveTournamentOptionsSheet(props: LiveTournamentOptionsSheetProps) {
@@ -49,6 +57,26 @@ export function LiveTournamentOptionsSheet(props: LiveTournamentOptionsSheetProp
           disabled={props.careerSaving}
           onChange={props.onSetContributeToCareerLeaderboard}
         />
+        <ChallengeToggleRow
+          value={props.challenges.enabled}
+          disabled={props.challenges.saving}
+          onChange={props.challenges.onToggle}
+          helper={
+            props.challenges.enabled
+              ? "Round challenges show here and on the viewer link."
+              : "Add a fun twist to any round, e.g. non-dominant hand."
+          }
+        />
+        {props.challenges.enabled ? (
+          <OptionRow
+            label="Manage challenges"
+            detail={props.challenges.count > 0 ? `${props.challenges.count} round(s) with a challenge` : "Set per round"}
+            onPress={() => {
+              props.onClose();
+              props.challenges.onManage();
+            }}
+          />
+        ) : null}
         <OptionRow
           label={props.linkCopied ? "Link copied" : "Copy viewer link"}
           detail="Spectators · read-only"

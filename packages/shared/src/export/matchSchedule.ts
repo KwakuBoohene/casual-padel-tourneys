@@ -26,6 +26,8 @@ export interface MatchScheduleRound {
   courts: MatchScheduleCourt[];
   /** Players not on court this round, in roster order. Empty when nobody rests. */
   sittingOut: string[];
+  /** Organizer's round challenge; omitted when none or the feature is off. */
+  challenge?: string;
 }
 
 export interface MatchScheduleDocument {

@@ -21,7 +21,14 @@ export type KohPublicHub = {
     pairingMode?: "WINNER_STAYS" | "ROUND_ROBIN_PAIRS";
   };
   courts: KohPublicCourt[];
+  challengesEnabled?: boolean;
+  currentChallenge?: string | null;
 };
+
+/** Live KOH challenge to show spectators, or null when off / unset. */
+export function kohVisibleChallenge(hub: Pick<KohPublicHub, "challengesEnabled" | "currentChallenge">): string | null {
+  return hub.challengesEnabled && hub.currentChallenge ? hub.currentChallenge : null;
+}
 
 export function isKohPublicHub(value: unknown): value is KohPublicHub {
   if (!value || typeof value !== "object") return false;

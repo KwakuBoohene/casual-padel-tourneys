@@ -6,6 +6,7 @@ import {
   CARD_ROW_GAP,
   CARD_WIDTH,
   CARDS_PER_ROW,
+  CHALLENGE_STRIP_HEIGHT,
   CONTENT_WIDTH,
   PAGE,
   REST_PADDING_Y,
@@ -127,6 +128,21 @@ function drawRest(doc: Doc, round: MatchScheduleRound, y: number, textHeight: nu
     .text(restText(round), left + CONTENT_WIDTH - 10 - width, y + REST_PADDING_Y, { width });
 }
 
+const CHALLENGE_LABEL = "CHALLENGE";
+
+/** Accent strip: "CHALLENGE" pill + the organizer's text, shrunk/ellipsised to one line. */
+function drawChallenge(doc: Doc, text: string, y: number): void {
+  const left = PAGE.margin;
+  doc.roundedRect(left, y, CONTENT_WIDTH, CHALLENGE_STRIP_HEIGHT, 6).fill(INK.accentTint);
+  doc.font("Helvetica-Bold").fontSize(8).fillColor(INK.ink)
+    .text(CHALLENGE_LABEL, left + 10, y + 7.5, { characterSpacing: 0.64, lineBreak: false });
+  const labelWidth = doc.widthOfString(CHALLENGE_LABEL, { characterSpacing: 0.64 }) + 18;
+  doc.fillColor(INK.ink);
+  fitLine(doc, "Helvetica", text, {
+    x: left + 10 + labelWidth, y: y + 6, width: CONTENT_WIDTH - 20 - labelWidth, size: 10, minSize: 8
+  });
+}
+
 /** One round: heading, court cards (two per row) and the sitting-out strip. */
 export function drawRound(
   doc: Doc,
@@ -134,7 +150,11 @@ export function drawRound(
   ctx: { y: number; totalRounds: number; target: string; restTextHeight: number }
 ): void {
   drawHeading(doc, round, ctx.totalRounds, ctx.y);
-  const cardsTop = ctx.y + ROUND_HEADING_HEIGHT + ROUND_INNER_GAP;
+  let cardsTop = ctx.y + ROUND_HEADING_HEIGHT + ROUND_INNER_GAP;
+  if (round.challenge) {
+    drawChallenge(doc, round.challenge, cardsTop);
+    cardsTop += CHALLENGE_STRIP_HEIGHT + ROUND_INNER_GAP;
+  }
   round.courts.forEach((court, i) => {
     const column = i % CARDS_PER_ROW;
     const row = Math.floor(i / CARDS_PER_ROW);

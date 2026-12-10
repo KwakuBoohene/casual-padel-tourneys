@@ -150,6 +150,10 @@ model Tournament {
   endedAt               DateTime?
   /** Opt-in (default on) for writing completed matches to the organizer career board. */
   contributeToCareerLeaderboard Boolean @default(true)
+  /** Organizer opt-in: show per-round challenges (Americano/Mexicano) or the KOH current challenge. */
+  challengesEnabled     Boolean           @default(false)
+  /** KOH only — live challenge stamped onto each new match. */
+  kohCurrentChallenge   String?
   createdAt             DateTime          @default(now())
   updatedAt             DateTime          @updatedAt
   organizerId           String?
@@ -160,6 +164,7 @@ model Tournament {
   kohCourts             KohCourt[]
   kohPromotionRules     KohPromotionRule[]
   collaborators         TournamentCollaborator[]
+  roundChallenges       RoundChallenge[]
   @@index([createdAt, id])
   @@index([organizerId, createdAt, id])
 }
@@ -261,6 +266,22 @@ model Round {
   tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
   matches      Match[]
   @@index([tournamentId])
+}
+
+/**
+ * Free-text challenge for one round. Keyed by round number (not Round.id) because rounds are
+ * rebuilt on every save and Mexicano rounds do not exist until generated.
+ */
+model RoundChallenge {
+  id           String     @id @default(cuid())
+  tournamentId String
+  roundNumber  Int
+  text         String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+
+  @@unique([tournamentId, roundNumber])
 }
 
 model Match {
@@ -370,6 +391,8 @@ model KohMatch {
   unitBId      String
   winnerUnitId String?
   completed    Boolean   @default(false)
+  /** Challenge active when this match was played (KOH current challenge). */
+  challengeText String?
   /** Set when an organizer closes the event with this match unplayed — excluded from rankings and career. */
   voidedAt     DateTime?
   createdAt    DateTime  @default(now())

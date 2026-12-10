@@ -78,7 +78,11 @@ export function renderMatchSchedulePdf(schedule: MatchScheduleDocument): Readabl
       : 0
   );
   const pages = layoutSchedule(
-    schedule.rounds.map((round, i) => ({ courtCount: round.courts.length, restTextHeight: restHeights[i] }))
+    schedule.rounds.map((round, i) => ({
+      courtCount: round.courts.length,
+      restTextHeight: restHeights[i],
+      hasChallenge: Boolean(round.challenge)
+    }))
   );
 
   pages.forEach((page, pageIndex) => {

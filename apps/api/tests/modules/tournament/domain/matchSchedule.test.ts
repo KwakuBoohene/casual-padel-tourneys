@@ -103,3 +103,12 @@ test("a tournament with no rounds yields an empty schedule", () => {
   assert.equal(schedule.rounds.length, 0);
   assert.equal(schedule.facts[3].value, "0");
 });
+
+test("round challenges print only when the feature is on", () => {
+  const roundChallenges = [{ roundNumber: 2, text: "Non-dominant hand" }];
+  const on = buildMatchSchedule(state({ challengesEnabled: true, roundChallenges }));
+  assert.equal(on.rounds[0].challenge, undefined);
+  assert.equal(on.rounds[1].challenge, "Non-dominant hand");
+  const off = buildMatchSchedule(state({ challengesEnabled: false, roundChallenges }));
+  assert.ok(off.rounds.every((round) => !("challenge" in round)));
+});

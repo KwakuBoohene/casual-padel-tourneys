@@ -158,6 +158,12 @@ export interface TournamentConfig {
   contributeToCareerLeaderboard?: boolean;
 }
 
+/** Organizer-set challenge for one round (e.g. "Non-dominant hand only"). */
+export interface RoundChallenge {
+  roundNumber: number;
+  text: string;
+}
+
 export interface Tournament {
   id: string;
   config: TournamentConfig;

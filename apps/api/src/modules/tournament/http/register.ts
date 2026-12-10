@@ -9,6 +9,7 @@ import type { FastifyInstance } from "fastify";
 import { HttpPadelMixSource } from "../infrastructure/HttpPadelMixSource.js";
 import { createTournamentDeps } from "./deps.js";
 import { registerTournamentCareerRoutes } from "./careerRoutes.js";
+import { registerTournamentChallengeRoutes } from "./challengeRoutes.js";
 import { registerTournamentCloseRoutes } from "./closeRoutes.js";
 import { registerTournamentCreateRoutes } from "./createRoutes.js";
 import { registerTournamentEditRoutes } from "./editRoutes.js";
@@ -26,6 +27,7 @@ export async function registerTournamentModule(server: FastifyInstance): Promise
   registerTournamentScoreRoutes(server, deps);
   registerTournamentEditRoutes(server, deps);
   registerTournamentCareerRoutes(server, deps);
+  registerTournamentChallengeRoutes(server, deps);
   registerTournamentLifecycleRoutes(server, deps);
   registerTournamentCloseRoutes(server, deps);
   registerTournamentExportRoutes(server, deps);

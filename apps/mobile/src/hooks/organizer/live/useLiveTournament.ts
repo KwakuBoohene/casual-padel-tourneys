@@ -7,6 +7,7 @@ import { useLiveTournamentActions } from "./useLiveTournamentActions";
 import { useLiveTournamentCore } from "./useLiveTournamentCore";
 import { usePendingPlayers } from "./usePendingPlayers";
 import { useRenamePlayers } from "./useRenamePlayers";
+import { useRoundChallenges } from "./useRoundChallenges";
 import { useTournamentSocket } from "./useTournamentSocket";
 import { removeTournamentCaches } from "../../../utilities/organizer/tournamentQueryCache";
 
@@ -72,5 +73,20 @@ export function useLiveTournament({
     apply: core.applyTournamentUpdate
   });
 
-  return { ...core, ...rounds, ...insights, ...actions, ...pendingPlayers, ...renamePlayers, ...career };
+  const challenges = useRoundChallenges({
+    tournamentId: core.liveTournament?.id,
+    setErrorText,
+    apply: core.applyTournamentUpdate
+  });
+
+  return {
+    ...core,
+    ...rounds,
+    ...insights,
+    ...actions,
+    ...pendingPlayers,
+    ...renamePlayers,
+    ...career,
+    ...challenges
+  };
 }

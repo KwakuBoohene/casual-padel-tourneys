@@ -64,6 +64,8 @@ export interface TournamentMatchesInput {
   playerNameById: Map<string, string>;
   scoringMode?: ScoringMode;
   heading?: string;
+  /** Visible round challenges. When non-empty, a trailing "Challenge" column is added. */
+  challengeByRound?: Map<number, string>;
 }
 
 function teamLabel(ids: readonly string[], names: Map<string, string>): string {
@@ -72,6 +74,8 @@ function teamLabel(ids: readonly string[], names: Map<string, string>): string {
 
 /** Every match of the night, in the order it was played: round, then court. */
 export function buildTournamentMatchesSection(input: TournamentMatchesInput): ExportSection {
+  const challenges = input.challengeByRound;
+  const withChallenge = Boolean(challenges && challenges.size > 0);
   const rows = input.rounds
     .slice()
     .sort((a, b) => a.roundNumber - b.roundNumber)
@@ -85,13 +89,14 @@ export function buildTournamentMatchesSection(input: TournamentMatchesInput): Ex
           teamLabel(match.teamA, input.playerNameById),
           teamLabel(match.teamB, input.playerNameById),
           formatMatchScore(match, input.scoringMode),
-          matchStatusLabel(match)
+          matchStatusLabel(match),
+          ...(withChallenge ? [challenges?.get(round.roundNumber) ?? ""] : [])
         ])
     );
 
   return {
     heading: input.heading ?? "Rounds and matches",
-    headers: [...TOURNAMENT_MATCH_HEADERS],
+    headers: withChallenge ? [...TOURNAMENT_MATCH_HEADERS, "Challenge"] : [...TOURNAMENT_MATCH_HEADERS],
     rows
   };
 }

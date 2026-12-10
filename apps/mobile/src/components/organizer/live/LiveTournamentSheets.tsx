@@ -1,9 +1,11 @@
 import { useState } from "react";
 
+import type { ChallengeEditor } from "../../../hooks/organizer/live/useChallengeEditor";
 import type { LiveTournamentViewProps } from "../../../types/organizer/liveTournamentView";
 import type { ConfigSummaryRow } from "../../../utilities/organizer/tournamentConfigSummary";
 
 import { LiveAdjustCourtsSheet } from "./LiveAdjustCourtsSheet";
+import { LiveChallengeSheets } from "./LiveChallengeSheets";
 import { LiveRenamePlayersSheet } from "./LiveRenamePlayersSheet";
 import { LiveScoreEntrySheets } from "./LiveScoreEntrySheets";
 import { LiveTournamentOptionsSheet } from "./LiveTournamentOptionsSheet";
@@ -15,6 +17,7 @@ type LiveTournamentSheetsProps = LiveTournamentViewProps & {
   allowEditAfterComplete: boolean;
   onCopyShareLink: () => void;
   linkCopied: boolean;
+  challengeEditor: ChallengeEditor;
 };
 
 export function LiveTournamentSheets({
@@ -25,7 +28,8 @@ export function LiveTournamentSheets({
   configRows,
   allowEditAfterComplete,
   onCopyShareLink,
-  linkCopied
+  linkCopied,
+  challengeEditor
 }: LiveTournamentSheetsProps) {
   const [showAdjustCourtsSheet, setShowAdjustCourtsSheet] = useState(false);
 
@@ -76,6 +80,19 @@ export function LiveTournamentSheets({
         contributeToCareerLeaderboard={session.tournament.config.contributeToCareerLeaderboard !== false}
         careerSaving={sheets.careerSaving}
         onSetContributeToCareerLeaderboard={actions.onSetContributeToCareerLeaderboard}
+        challenges={{
+          enabled: Boolean(session.tournament.challengesEnabled),
+          saving: sheets.challengeSaving,
+          count: session.tournament.roundChallenges?.length ?? 0,
+          onToggle: actions.onSetChallengesEnabled,
+          onManage: challengeEditor.openManage
+        }}
+      />
+      <LiveChallengeSheets
+        tournament={session.tournament}
+        editor={challengeEditor}
+        saving={sheets.challengeSaving}
+        onSave={actions.onSaveRoundChallenge}
       />
       <LiveAdjustCourtsSheet
         visible={showAdjustCourtsSheet}

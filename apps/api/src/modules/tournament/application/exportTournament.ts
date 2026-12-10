@@ -3,7 +3,8 @@ import {
   type MatchScheduleDocument,
   buildTournamentMatchesSection,
   type ExportTable,
-  type TournamentExportScope
+  type TournamentExportScope,
+  visibleRoundChallenges
 } from "@padel/shared";
 
 import type { TournamentState } from "../../../types/state.js";
@@ -42,7 +43,12 @@ export function buildTournamentExportTable(
     buildTournamentMatchesSection({
       rounds: tournament.rounds,
       playerNameById,
-      scoringMode: tournament.config.scoringMode
+      scoringMode: tournament.config.scoringMode,
+      challengeByRound: new Map(
+        visibleRoundChallenges(tournament)
+          .filter((entry) => tournament.rounds.some((round) => round.roundNumber === entry.roundNumber))
+          .map((entry) => [entry.roundNumber, entry.text])
+      )
     });
   if (scope === "schedule") {
     // CSV of the printable schedule: the matchups alone, no standings.

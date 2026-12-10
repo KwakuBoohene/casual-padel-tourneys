@@ -361,7 +361,9 @@ test("canIntegratePlayers returns false when no pending players", () => {
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     pendingPlayers: [],
-    integrationWaveCount: 0
+    integrationWaveCount: 0,
+    challengesEnabled: false,
+    roundChallenges: []
   };
 
   const result = canIntegratePlayers(tournament);
@@ -415,7 +417,9 @@ test("canIntegratePlayers returns false when only 1 pending player", () => {
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     pendingPlayers: [{ id: "pending_1", name: "NewPlayer", createdAt: new Date().toISOString() }],
-    integrationWaveCount: 0
+    integrationWaveCount: 0,
+    challengesEnabled: false,
+    roundChallenges: []
   };
 
   const result = canIntegratePlayers(tournament);
@@ -472,7 +476,9 @@ test("canIntegratePlayers returns false when wave limit reached", () => {
       { id: "pending_1", name: "NewPlayer1", createdAt: new Date().toISOString() },
       { id: "pending_2", name: "NewPlayer2", createdAt: new Date().toISOString() }
     ],
-    integrationWaveCount: 3
+    integrationWaveCount: 3,
+    challengesEnabled: false,
+    roundChallenges: []
   };
 
   const result = canIntegratePlayers(tournament);
@@ -546,7 +552,9 @@ test("canIntegratePlayers returns false when current round incomplete", () => {
       { id: "pending_1", name: "NewPlayer1", createdAt: new Date().toISOString() },
       { id: "pending_2", name: "NewPlayer2", createdAt: new Date().toISOString() }
     ],
-    integrationWaveCount: 0
+    integrationWaveCount: 0,
+    challengesEnabled: false,
+    roundChallenges: []
   };
 
   const result = canIntegratePlayers(tournament);
@@ -603,7 +611,9 @@ test("canIntegratePlayers returns true when all conditions met", () => {
       { id: "pending_1", name: "NewPlayer1", createdAt: new Date().toISOString() },
       { id: "pending_2", name: "NewPlayer2", createdAt: new Date().toISOString() }
     ],
-    integrationWaveCount: 0
+    integrationWaveCount: 0,
+    challengesEnabled: false,
+    roundChallenges: []
   };
 
   const result = canIntegratePlayers(tournament);
@@ -660,7 +670,9 @@ test("canIntegratePlayers with wave 2 and pending players", () => {
       { id: "pending_3", name: "NewPlayer3", createdAt: new Date().toISOString() },
       { id: "pending_4", name: "NewPlayer4", createdAt: new Date().toISOString() }
     ],
-    integrationWaveCount: 1
+    integrationWaveCount: 1,
+    challengesEnabled: false,
+    roundChallenges: []
   };
 
   const result = canIntegratePlayers(tournament);

@@ -14,6 +14,7 @@ import type { KohTournamentHub } from "../domain/types.js";
 import { assignKohCourts } from "./ops/assignKohOps.js";
 import { createKohTournament } from "./ops/createKohOps.js";
 import { endKohTournament } from "./ops/lifecycleKohOps.js";
+import { setKohChallenge, setKohChallengesEnabled } from "./ops/kohChallengeOps.js";
 import {
   getKohHub,
   getKohHubByPublicToken,
@@ -31,6 +32,14 @@ import { swapKohCourtSlot } from "./ops/swapKohOps.js";
 export class PrismaKohRepository implements KohRepository {
   getHub(tournamentId: string, organizerId?: string): Promise<KohTournamentHub> {
     return getKohHub(tournamentId, organizerId);
+  }
+
+  setChallenge(tournamentId: string, organizerId: string, text: string | null): Promise<KohTournamentHub> {
+    return setKohChallenge(tournamentId, organizerId, text);
+  }
+
+  setChallengesEnabled(tournamentId: string, organizerId: string, enabled: boolean): Promise<KohTournamentHub> {
+    return setKohChallengesEnabled(tournamentId, organizerId, enabled);
   }
 
   getHubByPublicToken(publicToken: string): Promise<KohTournamentHub | null> {

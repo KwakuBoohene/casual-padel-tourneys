@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
+import type { KohChallengeControls } from "../../../hooks/koh/useKohChallenge";
 import type { KohTournamentHub } from "../../../types/koh/create";
 import { spacing, typography } from "../../../theme";
 import { useTheme } from "../../../theme/ThemeProvider";
 import { buildKohConfigRows } from "../../../utilities/organizer/tournamentConfigSummary";
 import { TournamentConfigSummaryPanel } from "../../organizer/TournamentConfigSummaryPanel";
+import { ChallengeBanner } from "../../organizer/challenges/ChallengeBanner";
 
 import { KohLiveActions } from "./KohLiveActions";
 import { KohLiveOptionsSheet } from "./KohLiveOptionsSheet";
@@ -33,6 +35,7 @@ interface KohLiveCourtBodyProps {
   contributeToCareerLeaderboard: boolean;
   careerSaving: boolean;
   onSetContributeToCareerLeaderboard: (value: boolean) => void;
+  challenge: KohChallengeControls;
 }
 
 export function KohLiveCourtBody(props: KohLiveCourtBodyProps) {
@@ -57,6 +60,14 @@ export function KohLiveCourtBody(props: KohLiveCourtBodyProps) {
           {props.ended ? " · Ended" : ""}
         </Text>
         <TournamentConfigSummaryPanel rows={buildKohConfigRows(props.config)} />
+        {props.challenge.enabled ? (
+          <ChallengeBanner
+            label="CURRENT CHALLENGE · ALL COURTS"
+            text={props.challenge.text}
+            addLabel="+ Set a challenge"
+            onEdit={props.ended ? undefined : props.challenge.openEdit}
+          />
+        ) : null}
         <KohLiveCourtPager
           courtCount={props.courtCount}
           courtIndex={props.courtIndex}
@@ -90,6 +101,7 @@ export function KohLiveCourtBody(props: KohLiveCourtBodyProps) {
         contributeToCareerLeaderboard={props.contributeToCareerLeaderboard}
         careerSaving={props.careerSaving}
         onSetContributeToCareerLeaderboard={props.onSetContributeToCareerLeaderboard}
+        challenge={props.challenge}
       />
     </View>
   );

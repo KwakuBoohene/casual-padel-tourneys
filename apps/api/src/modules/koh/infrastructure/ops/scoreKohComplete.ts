@@ -1,3 +1,4 @@
+import { kohChallengeStamp } from "./kohChallengeOps.js";
 import type { MatchSet, SubmitKohScoreInput } from "@padel/shared";
 import { evaluateMatch } from "@padel/shared";
 
@@ -93,7 +94,8 @@ export async function submitKohCompleteScore(args: {
         courtId: court.id,
         unitAId: match.unitAId,
         unitBId: match.unitBId,
-        completed: false
+        completed: false,
+        challengeText: kohChallengeStamp(row)
       }
     });
   }

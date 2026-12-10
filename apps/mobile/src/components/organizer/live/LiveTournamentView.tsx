@@ -2,12 +2,14 @@ import * as Clipboard from "expo-clipboard";
 import { Fragment, useCallback, useEffect, useMemo, useState, type ReactElement } from "react";
 import { ScrollView, View } from "react-native";
 
+import { useChallengeEditor } from "../../../hooks/organizer/live/useChallengeEditor";
 import { layoutTokens, useBreakpoint } from "../../../layout";
 import { spacing } from "../../../theme";
 import { useTheme } from "../../../theme/ThemeProvider";
 import type { LiveTournamentViewProps } from "../../../types/organizer/liveTournamentView";
 import { buildLiveTournamentConfigRows } from "../../../utilities/organizer/tournamentConfigSummary";
 
+import { LiveRoundChallengeSlot } from "./LiveRoundChallengeSlot";
 import { LiveTournamentActions } from "./LiveTournamentActions";
 import { LiveTournamentHeader } from "./LiveTournamentHeader";
 import { LiveTournamentMatchList } from "./LiveTournamentMatchList";
@@ -25,6 +27,7 @@ export function LiveTournamentView({ session, score, sheets, actions }: LiveTour
   );
   const shareUrl = `${session.viewerBaseUrl}/tournament/${session.tournament.publicToken}`;
   const [linkCopied, setLinkCopied] = useState(false);
+  const challengeEditor = useChallengeEditor();
   const onCopyShareLink = useCallback(async () => {
     await Clipboard.setStringAsync(shareUrl);
     setLinkCopied(true);
@@ -57,6 +60,7 @@ export function LiveTournamentView({ session, score, sheets, actions }: LiveTour
   };
 
   const header = (
+    <>
     <LiveTournamentHeader
       tournament={session.tournament}
       tournamentNameDraft={session.tournamentNameDraft}
@@ -75,6 +79,12 @@ export function LiveTournamentView({ session, score, sheets, actions }: LiveTour
       onPrevRound={actions.onPrevRound}
       onNextRound={actions.onNextRound}
     />
+    <LiveRoundChallengeSlot
+      tournament={session.tournament}
+      roundNumber={session.displayedRound?.roundNumber ?? null}
+      onEdit={challengeEditor.openEdit}
+    />
+    </>
   );
 
   const matchList = (opts: { header?: ReactElement | null; style?: object }) => (
@@ -143,6 +153,7 @@ export function LiveTournamentView({ session, score, sheets, actions }: LiveTour
         allowEditAfterComplete={allowEditAfterComplete}
         onCopyShareLink={() => void onCopyShareLink()}
         linkCopied={linkCopied}
+        challengeEditor={challengeEditor}
       />
     </Fragment>
   );

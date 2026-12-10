@@ -1,6 +1,9 @@
 import { watchViewerConnection } from "../../../lib/observability/sentry";
 import { Link } from "react-router-dom";
+import { challengeForRound } from "@padel/shared";
 import { useEffect, useMemo, useState } from "react";
+
+import { ChallengeCallout } from "./components/ChallengeCallout";
 
 import { MatchCard } from "./components/MatchCard";
 import { MexicanoStandingsStrip } from "./components/MexicanoStandingsStrip";
@@ -170,6 +173,13 @@ export function LiveTournament({
   const getPlayerObjects = (playerIds: [string, string]) =>
     playerIds.map((id) => playerById.get(id) || { id, name: id });
 
+  const challengeFor = (roundNumber: number) => challengeForRound(tournament, roundNumber);
+  const liveChallenge = tournamentComplete
+    ? null
+    : waitingForNextRound
+      ? { label: `Next round challenge · Round ${currentRoundNumber + 1}`, text: challengeFor(currentRoundNumber + 1) }
+      : { label: `Round ${currentRoundNumber} challenge · now`, text: challengeFor(currentRoundNumber) };
+
   const getCompletedMatchCount = (round: TournamentViewModel["rounds"][number]) =>
     round.matches.filter((match) => isMatchComplete(match)).length;
 
@@ -234,6 +244,10 @@ export function LiveTournament({
         </div>
       ) : null}
 
+      {liveChallenge?.text ? (
+        <ChallengeCallout variant="banner" label={liveChallenge.label} text={liveChallenge.text} />
+      ) : null}
+
       <PlayerSearch
         value={searchQuery}
         onChange={setSearchQuery}
@@ -252,6 +266,7 @@ export function LiveTournament({
                 completedMatches={getCompletedMatchCount(currentRound)}
                 isLive={!tournamentComplete}
                 isCollapsible={false}
+                challenge={challengeFor(currentRound.roundNumber)}
               >
                 {renderMatchGrid(filteredMatches, currentRound.roundNumber)}
               </RoundSection>
@@ -281,6 +296,7 @@ export function LiveTournament({
                       completedMatches={getCompletedMatchCount(round)}
                       isCollapsible
                       defaultExpanded={Boolean(searchQuery.trim()) || isMexicano}
+                      challenge={challengeFor(round.roundNumber)}
                     >
                       {renderMatchGrid(filteredMatches, round.roundNumber)}
                     </RoundSection>
@@ -311,6 +327,7 @@ export function LiveTournament({
                       completedMatches={getCompletedMatchCount(round)}
                       isCollapsible
                       defaultExpanded={Boolean(searchQuery.trim())}
+                      challenge={challengeFor(round.roundNumber)}
                     >
                       {renderMatchGrid(filteredMatches, round.roundNumber)}
                     </RoundSection>

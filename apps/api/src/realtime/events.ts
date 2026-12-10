@@ -23,7 +23,9 @@ export interface TournamentEvent<T = unknown> {
     | "KOH_SCORE_SUBMITTED"
     | "KOH_COURT_CHANGE"
     | "KOH_SWAP_APPLIED"
-    | "KOH_HUB_UPDATED";
+    | "KOH_HUB_UPDATED"
+    | "ROUND_CHALLENGES_UPDATED"
+    | "KOH_CHALLENGE_UPDATED";
   tournamentId: string;
   payload: T;
 }

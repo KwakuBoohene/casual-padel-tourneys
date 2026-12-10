@@ -88,6 +88,8 @@ export function toHub(row: KohDbTournament): KohTournamentHub {
     ready,
     balanceHint: computeBalanceHint(unitCounts),
     endedAt: row.endedAt ? row.endedAt.toISOString() : null,
-    pendingPromote: parsePendingPromote(row.kohPendingPromote)
+    pendingPromote: parsePendingPromote(row.kohPendingPromote),
+    challengesEnabled: row.challengesEnabled,
+    currentChallenge: row.kohCurrentChallenge ?? null
   };
 }

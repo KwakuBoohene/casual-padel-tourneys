@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 
 import type { LiveTournamentState } from "../../../types/organizer/tournament";
 import { areAllMatchesResolved, countUnfinishedMatches } from "@padel/shared";
+import { roundProgressKey } from "../../../utilities/organizer/roundProgressKey";
 
 export function useLiveRounds(liveTournament: LiveTournamentState | null) {
   const [selectedRoundIndex, setSelectedRoundIndex] = useState(0);
@@ -26,10 +27,12 @@ export function useLiveRounds(liveTournament: LiveTournamentState | null) {
     [sortedRounds, selectedRoundIndex]
   );
 
-  // Every tournament update jumps the round picker back to the round in play.
-  const [syncedTournament, setSyncedTournament] = useState<LiveTournamentState | null>(null);
-  if (liveTournament !== syncedTournament) {
-    setSyncedTournament(liveTournament);
+  // Jump back to the round in play only when rounds or results change (score saved, round
+  // generated, courts adjusted). Label edits such as challenges keep the organizer where they are.
+  const progressKey = liveTournament ? `${liveTournament.id}#${roundProgressKey(liveTournament.rounds)}` : null;
+  const [syncedKey, setSyncedKey] = useState<string | null>(null);
+  if (progressKey !== syncedKey) {
+    setSyncedKey(progressKey);
     const idx = activeRound ? sortedRounds.findIndex((r) => r.id === activeRound.id) : -1;
     if (idx >= 0) setSelectedRoundIndex(idx);
   }

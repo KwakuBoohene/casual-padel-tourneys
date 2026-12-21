@@ -48,9 +48,9 @@
     "expo-crypto": "58.0.7"
   },
   "devDependencies": {
-    "@sentry/cli": "3.8.2",
+    "@sentry/cli": "4.8.0",
     "@types/react": "19.3.0",
     "eslint-config-expo": "~58.0.4",
-    "tsx": "4.23.15"
+    "tsx": "4.23.16"
   }
 }
